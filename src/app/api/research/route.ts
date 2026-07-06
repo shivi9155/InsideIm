@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { investmentAgentGraph } from "@/agent/graph";
 
+// Allow up to 60 seconds for the LangGraph multi-step pipeline on Vercel
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   try {
     const { companyName } = await request.json();
