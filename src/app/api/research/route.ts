@@ -105,24 +105,21 @@ export async function POST(request: Request) {
 
     const isSupabaseConfigured = !!(process.env.SUPABASE_URL && process.env.SUPABASE_KEY);
     const isPremium = await checkUserPremium(user.id);
-    const freeLimit = 2; // 2 company searches per day limit
+    const freeLimit = 3; // 3 company searches total for free users
     console.log("Research API: supabase configured=", isSupabaseConfigured, "isPremium=", isPremium);
 
     const cookieStore = await cookies();
 
-    // 2. Enforce Daily Quota (Skip if Premium)
+    // 2. Enforce Search Limit (Skip if Premium)
     if (!isPremium) {
       if (isSupabaseConfigured) {
-        // Enforce quota via Supabase
+        // Enforce quota via Supabase - total searches for free tier
         const supabase = createSupabaseClient();
-        const todayStart = new Date();
-        todayStart.setUTCHours(0, 0, 0, 0);
 
         const { data: rows, error: countError } = await supabase
           .from("research_history")
           .select("id")
-          .eq("user_id", user.id)
-          .gte("created_at", todayStart.toISOString());
+          .eq("user_id", user.id);
 
         if (countError) {
           console.warn("Supabase count check error:", countError.message);
@@ -131,14 +128,14 @@ export async function POST(request: Request) {
         const count = Array.isArray(rows) ? rows.length : 0;
         if (count >= freeLimit) {
           return NextResponse.json(
-            { error: "You have reached your free daily limit of 2 company analyses. Upgrade to Premium for unlimited access." },
+            { error: "You have reached your free search limit of 3 companies. Please upgrade your plan to continue searching." },
             { status: 402 }
           );
         }
       } else {
-        // Enforce quota via Demo Cookies per user
+        // Enforce quota via Demo Cookies per user - total searches (no time limit)
         const demoSearchesVal = cookieStore.get("demo-searches")?.value;
-        let demoSearchesRecord: Record<string, number[]> = {};
+        let demoSearchesRecord: Record<string, number> = {};
         if (demoSearchesVal) {
           try {
             demoSearchesRecord = JSON.parse(demoSearchesVal);
@@ -146,24 +143,20 @@ export async function POST(request: Request) {
         }
 
         const userId = user.id;
-        const now = Date.now();
-        const userSearches = (demoSearchesRecord[userId] || []).filter(
-          (timestamp) => now - timestamp < 24 * 60 * 60 * 1000
-        );
+        const userSearchCount = (demoSearchesRecord[userId] || 0);
 
-        if (userSearches.length >= freeLimit) {
+        if (userSearchCount >= freeLimit) {
           return NextResponse.json(
-            { error: "You have reached your free daily limit of 2 company analyses. Upgrade to Premium for unlimited access." },
+            { error: "You have reached your free search limit of 3 companies. Please upgrade your plan to continue searching." },
             { status: 402 }
           );
         }
 
         // Increment the count for this user before processing search
-        userSearches.push(now);
-        demoSearchesRecord[userId] = userSearches;
+        demoSearchesRecord[userId] = userSearchCount + 1;
         cookieStore.set("demo-searches", JSON.stringify(demoSearchesRecord), {
           path: "/",
-          maxAge: 60 * 60 * 24, // 24h
+          maxAge: 60 * 60 * 24 * 365, // 1 year
         });
       }
     }

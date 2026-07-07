@@ -122,7 +122,11 @@ export function ResultsCard({ data, companyName }: { data: ResultsData; companyN
     try {
       await exportReportToPDF('investment-report-content', name);
     } catch (err: any) {
-      setPdfError(err.message || 'PDF export failed.');
+      const errorMsg = err.message || 'PDF export failed. Please try again.';
+      console.error('PDF Export Error:', err);
+      setPdfError(errorMsg);
+      // Auto-clear error after 5 seconds
+      setTimeout(() => setPdfError(null), 5000);
     } finally {
       setIsPdfLoading(false);
     }

@@ -51,7 +51,7 @@ export default function Pricing({ isPremium = false, onUpgradeSuccess }: Pricing
   };
 
   const freeFeatures = [
-    '2 company analyses per day',
+    '3 company analyses total',
     'Basic financial snapshot',
     'News headlines',
     'Buy / Hold / Sell verdict',
@@ -191,12 +191,6 @@ export default function Pricing({ isPremium = false, onUpgradeSuccess }: Pricing
               {error && (
                 <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300">
                   {error}
-                </div>
-              )}
-
-              {!stripeEnabled && (
-                <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300">
-                  Set <code>STRIPE_SECRET_KEY</code>, <code>STRIPE_PRICE_PRO</code> or <code>STRIPE_PRICE_PRO_MONTHLY</code>/<code>STRIPE_PRICE_PRO_YEARLY</code>, and <code>NEXT_PUBLIC_STRIPE_ENABLED=true</code> in <code>.env.local</code> to enable payments.
                 </div>
               )}
             </motion.div>

@@ -6,8 +6,15 @@
 }
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
+  /* Palette provided by user */
+  --palette-deep: #810B38; /* user-specified deep burgundy */
+  --palette-dark: #3f1211; /* dark maroon/brown */
+  --palette-cream: #F1E2D1; /* user-specified cream */
+  --palette-beige: #dcc3aa; /* medium beige (from image) */
+  --palette-tan: #d6bfa8; /* tan */
+
+  --background: var(--palette-dark);
+  --foreground: var(--palette-cream);
 }
 
 body {
@@ -39,13 +46,14 @@ body {
 
 .theme-light {
   color: #0f172a;
-  background: #f8fafc;
+  /* light theme uses cream + burgundy accents */
+  background: var(--palette-cream);
 }
 
 .theme-light .fixed.inset-0 .absolute {
-  background: radial-gradient(circle at 20% 10%, rgba(6, 182, 212, 0.16), transparent 30%),
-    radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.14), transparent 28%),
-    linear-gradient(180deg, #f8fafc 0%, #eef6f8 48%, #ffffff 100%);
+  background: radial-gradient(circle at 20% 10%, rgba(126, 18, 53, 0.12), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(220, 195, 170, 0.10), transparent 28%),
+    linear-gradient(180deg, var(--palette-cream) 0%, #fbf6f1 48%, #ffffff 100%);
 }
 
 .theme-light .bg-black,
@@ -84,13 +92,13 @@ body {
 }
 
 .theme-light .from-white {
-  --tw-gradient-from: #0f172a var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-from: var(--palette-deep) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(110 15 42 / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
 .theme-light .to-zinc-500 {
-  --tw-gradient-to: #0891b2 var(--tw-gradient-to-position);
+  --tw-gradient-to: var(--palette-beige) var(--tw-gradient-to-position);
 }
 
 .theme-light input,
@@ -106,7 +114,7 @@ body {
   --tw-prose-body: #334155;
   --tw-prose-headings: #0f172a;
   --tw-prose-lead: #475569;
-  --tw-prose-links: #0891b2;
+  --tw-prose-links: var(--palette-deep);
   --tw-prose-bold: #0f172a;
   --tw-prose-counters: #64748b;
   --tw-prose-bullets: #94a3b8;
@@ -184,8 +192,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #2dd4bf;
-  box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55);
+  background: var(--palette-beige);
+  box-shadow: 0 0 0 0 rgba(220, 195, 170, 0.55);
   animation: workforce-pulse 1.5s ease-out infinite;
 }
 
@@ -205,13 +213,13 @@ body {
   border: 1px solid #1e293b;
   border-radius: 12px;
   background: #0b1220;
-  color: #2dd4bf;
+  color: var(--palette-beige);
   transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
 .workforce-refresh:hover {
-  border-color: #2dd4bf;
-  color: #99f6e4;
+  border-color: var(--palette-beige);
+  color: var(--palette-cream);
 }
 
 .workforce-refresh:active {
@@ -219,7 +227,7 @@ body {
 }
 
 .workforce-refresh:focus-visible {
-  outline: 2px solid #2dd4bf;
+  outline: 2px solid var(--palette-beige);
   outline-offset: 3px;
 }
 
@@ -310,13 +318,27 @@ body {
 
 .workforce-insight {
   margin: 16px 0 0;
-  border-left: 3px solid #2dd4bf;
+  border-left: 3px solid var(--palette-beige);
   padding-left: 14px;
   color: #cbd5e1;
   font-family: Inter, system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.7;
 }
+
+/* Map Tailwind cyan/blue utility classes to the user palette */
+.from-cyan-500 { --tw-gradient-from: var(--palette-deep) !important; }
+.from-cyan-400 { --tw-gradient-from: var(--palette-deep) !important; }
+.to-blue-600 { --tw-gradient-to: var(--palette-beige) !important; }
+.to-blue-500 { --tw-gradient-to: var(--palette-beige) !important; }
+.hover\:from-cyan-400:hover { --tw-gradient-from: var(--palette-deep) !important; }
+.hover\:to-blue-500:hover { --tw-gradient-to: var(--palette-beige) !important; }
+.text-cyan-400, .text-cyan-500, .text-cyan-300 { color: var(--palette-beige) !important; }
+.bg-cyan-400, .bg-cyan-500 { background-color: var(--palette-deep) !important; }
+.border-cyan-400, .border-cyan-500 { border-color: var(--palette-beige) !important; }
+.bg-cyan-400\/10 { background-color: rgba(129,11,56,0.08) !important; }
+.bg-cyan-500\/20 { background-color: rgba(129,11,56,0.12) !important; }
+.text-cyan-200 { color: rgba(220,195,170,0.9) !important; }
 
 .workforce-spin {
   animation: workforce-spin 800ms linear infinite;

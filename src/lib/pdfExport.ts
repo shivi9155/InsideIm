@@ -4,6 +4,7 @@ import { jsPDF } from 'jspdf';
 /**
  * Exports a target HTML element to a professionally formatted PDF.
  * Temporarily hides exclusion selectors during capture.
+ * Handles Tailwind v4 oklab colors by temporarily disabling stylesheets.
  */
 export async function exportReportToPDF(elementId: string, companyName: string) {
   const element = document.getElementById(elementId);
@@ -32,13 +33,40 @@ export async function exportReportToPDF(elementId: string, companyName: string) 
     });
   });
 
+  // Temporarily disable problematic stylesheets to avoid oklab parsing errors
+  const stylesheets = Array.from(document.querySelectorAll('link[rel="stylesheet"], style')) as (HTMLLinkElement | HTMLStyleElement)[];
+  const disabledSheets: { sheet: HTMLLinkElement | HTMLStyleElement; disabled: boolean }[] = [];
+  
+  stylesheets.forEach(sheet => {
+    const wasDisabled = (sheet as any).disabled;
+    disabledSheets.push({ sheet, disabled: wasDisabled });
+    (sheet as any).disabled = true;
+  });
+
+  // Create inline style override for dark backgrounds and text
+  const styleTag = document.createElement('style');
+  styleTag.textContent = `
+    * { 
+      background-color: inherit !important; 
+      color: inherit !important;
+      border-color: rgba(63, 63, 70, 0.5) !important;
+    }
+    body { background-color: #000000 !important; color: #ffffff !important; }
+    h1, h2, h3, h4, h5, h6 { color: #ffffff !important; font-weight: bold; }
+    svg { fill: currentColor !important; stroke: currentColor !important; }
+  `;
+  document.head.appendChild(styleTag);
+
   try {
     // Capture element to canvas
     const canvas = await html2canvas(element, {
-      scale: 2, // Enhances text & chart readability
+      scale: 2,
       useCORS: true,
-      backgroundColor: '#000000', // Matches premium dark mode background
+      backgroundColor: '#000000',
       logging: false,
+      allowTaint: true,
+      foreignObjectRendering: true, // Re-enabled with stylesheet disabled
+      imageTimeout: 10000,
     });
 
     const imgData = canvas.toDataURL('image/png');
@@ -80,6 +108,14 @@ export async function exportReportToPDF(elementId: string, companyName: string) 
     // Restore hidden elements
     hiddenElements.forEach(({ el, originalDisplay }) => {
       el.style.display = originalDisplay;
+    });
+    
+    // Remove injected style tag
+    document.head.removeChild(styleTag);
+    
+    // Re-enable stylesheets
+    disabledSheets.forEach(({ sheet, disabled }) => {
+      (sheet as any).disabled = disabled;
     });
   }
 }
