@@ -433,7 +433,7 @@ export default function Home() {
               >
                 Get Started Free <ChevronRight className="w-4 h-4" />
               </button>
-              <span className="text-zinc-600 text-sm">2 free analyses / day</span>
+              <span className="text-zinc-600 text-sm">3 free analyses total</span>
             </div>
           )}
         </motion.div>
