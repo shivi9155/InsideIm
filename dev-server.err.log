@@ -1,0 +1,65 @@
+Error fetching financials: Error: Quote not found for symbol: UNDEFINED
+    at async fetchFinancials (src\agent\nodes.ts:170:27)
+    at async Object.start (src\app\api\research\route.ts:52:37)
+  168 |     const symbol = equityQuote.symbol;
+  169 |
+> 170 |     const quoteSummary = (await yahooFinance.quoteSummary(symbol, {
+      |                           ^
+  171 |       modules: ["summaryDetail", "defaultKeyStatistics", "financialData", "price"]
+  172 |     })) as any;
+  173 |
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerScrollAndFocusHandlerOld focusAndScrollRef={{scrollRef:null, ...}} cacheNode={{rsc:{...}, ...}}>
+      <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+        <LoadingBoundary name="/" loading={null}>
+          <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} unauthorized={undefined} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+                    <SegmentViewNode type="page" pagePath="page.tsx">
+                      <SegmentTrieNode>
+                      <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+                        <Home params={Promise} searchParams={Promise}>
+                          <main className="theme-dark...">
+                            <div>
+                            <div className="relative z...">
+                              <button>
+                              <motion.div>
+                              <motion.div>
+                              <AnimatePresence>
+                              <AnimatePresence>
++                             <div
++                               className="mt-12 w-full max-w-4xl rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5"
++                             >
+                    ...
+                  ...
+      ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at Home (src/app/page.tsx:202:11)
+  200 |
+  201 |         {!!history.length && (
+> 202 |           <div className="mt-12 w-full max-w-4xl rounded-2xl border border-zinc-800 bg-zi...
+      |           ^
+  203 |             <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-zinc-...
+  204 |               <Clock size={16} className="text-cyan-300" />
+  205 |               Recent analyses
+[Deprecated] historical() relies on an API that Yahoo have removed.  We'll map this request to chart() for convenience, but, please consider using chart() directly instead; for more info see https://github.com/gadicc/yahoo-finance2/issues/795.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['ripHistorical'] })`.
+⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+[Deprecated] historical() relies on an API that Yahoo have removed.  We'll map this request to chart() for convenience, but, please consider using chart() directly instead; for more info see https://github.com/gadicc/yahoo-finance2/issues/795.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['ripHistorical'] })`.
+⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+[Deprecated] historical() relies on an API that Yahoo have removed.  We'll map this request to chart() for convenience, but, please consider using chart() directly instead; for more info see https://github.com/gadicc/yahoo-finance2/issues/795.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['ripHistorical'] })`.

@@ -15,9 +15,34 @@ This is an autonomous AI Investment Research Agent built using Next.js and LangG
 2. Navigate to the project directory: `cd ai-investment-agent`
 3. Install dependencies: `npm install`
 4. Copy the environment variables example file: `cp .env.example .env.local`
-5. Fill in your API keys in the `.env.local` file:
+5. Fill in your API keys and checkout settings in the `.env.local` file:
    - `OPENAI_API_KEY`
    - `TAVILY_API_KEY`
+   - `STRIPE_SECRET_KEY` (for Checkout)
+   - `STRIPE_PRICE_PRO` (price ID for the Pro subscription in Stripe)
+   - `NEXT_PUBLIC_STRIPE_ENABLED=true` (required for the Upgrade button)
+   - `SUPABASE_URL` and `SUPABASE_KEY` (optional, to persist history)
+   - `STRIPE_WEBHOOK_SECRET` (optional — required to verify incoming Stripe webhooks)
+
+   - `FREE_TIER_DAILY_LIMIT` (optional, defaults to `3`) — used server-side to enforce free-tier daily query limits when `SUPABASE` is configured.
+   - `NEXT_PUBLIC_FREE_LIMIT` (optional, UI-only display for the Free tier)
+
+   Example `.env.local`:
+   ```
+   OPENAI_API_KEY=sk-...
+   TAVILY_API_KEY=tvly-...
+   STRIPE_SECRET_KEY=sk_test_...
+   STRIPE_PRICE_PRO=price_...
+   NEXT_PUBLIC_STRIPE_ENABLED=true
+   SUPABASE_URL=https://xyz.supabase.co
+   SUPABASE_KEY=eyJhbGci...
+   FREE_TIER_DAILY_LIMIT=3
+   NEXT_PUBLIC_FREE_LIMIT=3
+   ```
+
+Database schema notes (Supabase)
+- `research_history` table: columns `id (pk auto)`, `session_id (text)`, `company_name (text)`, `decision (text)`, `reasoning (text)`, `analysis (json)`, `financial_data (text)`, `agent_reports (text)`, `score (text)`, `created_at (timestamp)`.
+- `subscriptions` table: columns `id (pk auto)`, `session_id (text, unique)`, `active (boolean)`, `stripe_payload (text)`, `created_at (timestamp)`.
 6. Run the development server: `npm run dev`
 7. Open [http://localhost:3000](http://localhost:3000) in your browser.
 

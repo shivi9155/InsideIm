@@ -1,0 +1,139 @@
+
+> ai-investment-agent@0.1.0 dev
+> next dev --port 3000
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.12:3000
+- Environments: .env.local
+✓ Ready in 663ms
+Creating turbopack project { dir: 'D:\\InsideIm\\ai-investment-agent', testMode: true }
+
+ GET / 200 in 1188ms (next.js: 586ms, application-code: 602ms)
+ GET / 200 in 168ms (next.js: 24ms, application-code: 144ms)
+Please consider completing the survey at https://bit.ly/yahoo-finance-api-feedback if you haven't already; for more info see https://github.com/gadicc/yahoo-finance2/issues/764#issuecomment-2056623851.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['yahooSurvey'] })`.
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 5.4s (next.js: 1077ms, application-code: 4.3s)
+ POST /api/research 200 in 538ms (next.js: 7ms, application-code: 531ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 1228ms (next.js: 4ms, application-code: 1224ms)
+✓ Compiled in 438ms
+ GET / 200 in 468ms (next.js: 170ms, application-code: 298ms)
+ GET / 200 in 172ms (next.js: 12ms, application-code: 160ms)
+ GET / 200 in 73ms (next.js: 9ms, application-code: 64ms)
+✓ Compiled in 410ms
+ GET / 200 in 1581ms (next.js: 347ms, application-code: 1235ms)
+✓ Compiled in 290ms
+ GET / 200 in 147ms (next.js: 97ms, application-code: 50ms)
+Please consider completing the survey at https://bit.ly/yahoo-finance-api-feedback if you haven't already; for more info see https://github.com/gadicc/yahoo-finance2/issues/764#issuecomment-2056623851.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['yahooSurvey'] })`.
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 2.4s (next.js: 785ms, application-code: 1618ms)
+ GET / 200 in 754ms (next.js: 479ms, application-code: 274ms)
+ GET / 200 in 207ms (next.js: 6ms, application-code: 200ms)
+ GET / 200 in 234ms (next.js: 14ms, application-code: 220ms)
+ GET / 200 in 235ms (next.js: 39ms, application-code: 196ms)
+ GET / 200 in 229ms (next.js: 108ms, application-code: 121ms)
+ GET / 200 in 238ms (next.js: 79ms, application-code: 158ms)
+ GET / 200 in 156ms (next.js: 12ms, application-code: 144ms)
+ GET / 200 in 109ms (next.js: 5ms, application-code: 104ms)
+ GET / 200 in 73ms (next.js: 30ms, application-code: 44ms)
+ GET / 200 in 77ms (next.js: 4ms, application-code: 73ms)
+✓ Compiled in 2.2s
+ GET / 200 in 262ms (next.js: 136ms, application-code: 127ms)
+ GET / 200 in 135ms (next.js: 4ms, application-code: 131ms)
+ GET / 200 in 82ms (next.js: 17ms, application-code: 65ms)
+ GET /api/workforce?ticker=AAPL 200 in 1805ms (next.js: 1073ms, application-code: 732ms)
+  Reload env: .env.local
+ GET / 200 in 351ms (next.js: 210ms, application-code: 141ms)
+✓ Compiled in 425ms
+ GET / 200 in 783ms (next.js: 364ms, application-code: 419ms)
+✓ Compiled in 193ms
+ GET / 200 in 780ms (next.js: 315ms, application-code: 465ms)
+ GET /api/workforce?ticker=AAPL 200 in 1168ms (next.js: 279ms, application-code: 889ms)
+✓ Compiled in 294ms
+ GET / 200 in 426ms (next.js: 283ms, application-code: 144ms)
+ GET /api/workforce?ticker=AAPL 200 in 1237ms (next.js: 473ms, application-code: 765ms)
+ GET / 200 in 999ms (next.js: 11ms, application-code: 988ms)
+Please consider completing the survey at https://bit.ly/yahoo-finance-api-feedback if you haven't already; for more info see https://github.com/gadicc/yahoo-finance2/issues/764#issuecomment-2056623851.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['yahooSurvey'] })`.
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 3.9s (next.js: 679ms, application-code: 3.2s)
+ GET /api/workforce?ticker=MSFT 200 in 952ms (next.js: 4ms, application-code: 947ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 1788ms (next.js: 24ms, application-code: 1764ms)
+ GET /api/workforce?ticker=AAPL 200 in 1512ms (next.js: 7ms, application-code: 1505ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 1124ms (next.js: 10ms, application-code: 1114ms)
+ GET /api/workforce?ticker=MSFT 200 in 727ms (next.js: 7ms, application-code: 720ms)
+ GET / 200 in 332ms (next.js: 87ms, application-code: 245ms)
+ GET /api/workforce?ticker=MSFT 200 in 805ms (next.js: 16ms, application-code: 789ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 1692ms (next.js: 9ms, application-code: 1683ms)
+ GET /api/workforce?ticker=NVDA 200 in 643ms (next.js: 6ms, application-code: 637ms)
+ GET / 200 in 256ms (next.js: 38ms, application-code: 218ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 1257ms (next.js: 11ms, application-code: 1246ms)
+ GET /api/workforce?ticker=NVDA 200 in 664ms (next.js: 5ms, application-code: 659ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 2.1s (next.js: 3ms, application-code: 2.1s)
+ GET /api/workforce?ticker=0P00000MFV.F 200 in 672ms (next.js: 5ms, application-code: 668ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 1261ms (next.js: 5ms, application-code: 1256ms)
+ GET /api/workforce?ticker=TCS.NS 200 in 587ms (next.js: 6ms, application-code: 581ms)
+No Tavily API key found. Mocking news data.
+ POST /api/research 200 in 1285ms (next.js: 5ms, application-code: 1280ms)
+ GET /api/workforce?ticker=DHLU.SI 200 in 626ms (next.js: 6ms, application-code: 620ms)
+ GET / 200 in 2.8s (next.js: 1078ms, application-code: 1746ms)
+Research API: received companyName= NVDA sessionId= 57d10243-3aac-4e97-9610-d5a33f2ca015
+fetchFinancials: searching for NVDA
+Please consider completing the survey at https://bit.ly/yahoo-finance-api-feedback if you haven't already; for more info see https://github.com/gadicc/yahoo-finance2/issues/764#issuecomment-2056623851.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['yahooSurvey'] })`.
+No Tavily API key found. Mocking news data for NVDA
+ POST /api/research 200 in 3.3s (next.js: 1764ms, application-code: 1492ms)
+ GET /api/workforce?ticker=NVDA 200 in 962ms (next.js: 623ms, application-code: 339ms)
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.12:3000
+- Environments: .env.local
+✓ Ready in 1568ms
+Creating turbopack project { dir: 'D:\\InsideIm\\ai-investment-agent', testMode: true }
+
+ GET / 200 in 2.6s (next.js: 1162ms, application-code: 1465ms)
+Research API: received companyName= MSFT sessionId= 57d10243-3aac-4e97-9610-d5a33f2ca015
+fetchFinancials: searching for MSFT
+Please consider completing the survey at https://bit.ly/yahoo-finance-api-feedback if you haven't already; for more info see https://github.com/gadicc/yahoo-finance2/issues/764#issuecomment-2056623851.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['yahooSurvey'] })`.
+No Tavily API key found. Mocking news data for MSFT
+ POST /api/research 200 in 4.2s (next.js: 1694ms, application-code: 2.5s)
+ GET /api/workforce?ticker=MSFT 200 in 1128ms (next.js: 304ms, application-code: 824ms)
+Research API: received companyName= TSLA sessionId= 57d10243-3aac-4e97-9610-d5a33f2ca015
+fetchFinancials: searching for TSLA
+No Tavily API key found. Mocking news data for TSLA
+ POST /api/research 200 in 1566ms (next.js: 14ms, application-code: 1552ms)
+ GET /api/workforce?ticker=TSLA 200 in 282ms (next.js: 10ms, application-code: 272ms)
+ POST /api/checkout 500 in 1950ms (next.js: 1925ms, application-code: 25ms)
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.12:3000
+- Environments: .env.local
+✓ Ready in 1048ms
+Creating turbopack project { dir: 'D:\\InsideIm\\ai-investment-agent', testMode: true }
+
+ GET / 200 in 3.2s (next.js: 1314ms, application-code: 1922ms)
+✓ Compiled in 1670ms
+ GET / 200 in 209ms (next.js: 120ms, application-code: 89ms)
+ GET / 200 in 653ms (next.js: 19ms, application-code: 634ms)
+Research API: received companyName= NVDA sessionId= 57d10243-3aac-4e97-9610-d5a33f2ca015
+fetchFinancials: searching for NVDA
+Please consider completing the survey at https://bit.ly/yahoo-finance-api-feedback if you haven't already; for more info see https://github.com/gadicc/yahoo-finance2/issues/764#issuecomment-2056623851.  This will only be shown once, but you can suppress this message in future with `new YahooFinance({ suppressNotices: ['yahooSurvey'] })`.
+No Tavily API key found. Mocking news data for NVDA
+ POST /api/research 200 in 4.5s (next.js: 1764ms, application-code: 2.7s)
+ GET /api/workforce?ticker=NVDA 200 in 1069ms (next.js: 346ms, application-code: 722ms)
+Research API: received companyName= tesla sessionId= 57d10243-3aac-4e97-9610-d5a33f2ca015
+fetchFinancials: searching for tesla
+No Tavily API key found. Mocking news data for tesla
+ POST /api/research 200 in 1742ms (next.js: 9ms, application-code: 1733ms)
+ GET /api/workforce?ticker=TSLA 200 in 608ms (next.js: 8ms, application-code: 600ms)
+Research API: received companyName= tcs sessionId= 57d10243-3aac-4e97-9610-d5a33f2ca015
+fetchFinancials: searching for tcs
+No Tavily API key found. Mocking news data for tcs
+ POST /api/research 200 in 1589ms (next.js: 10ms, application-code: 1579ms)
+ GET /api/workforce?ticker=TCS.NS 200 in 318ms (next.js: 11ms, application-code: 307ms)
+ POST /api/checkout 500 in 211ms (next.js: 188ms, application-code: 23ms)
