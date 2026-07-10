@@ -48,6 +48,8 @@ body {
   color: #0f172a;
   /* light theme uses cream + burgundy accents */
   background: var(--palette-cream);
+  --background: var(--palette-cream);
+  --foreground: #0f172a;
 }
 
 .theme-light .fixed.inset-0 .absolute {
@@ -76,16 +78,22 @@ body {
   border-color: rgba(15, 23, 42, 0.12);
 }
 
+.theme-light.text-white,
 .theme-light .text-white {
   color: #0f172a;
 }
 
+.theme-light.text-zinc-200,
+.theme-light.text-zinc-300,
+.theme-light.text-zinc-400,
 .theme-light .text-zinc-200,
 .theme-light .text-zinc-300,
 .theme-light .text-zinc-400 {
   color: #334155;
 }
 
+.theme-light.text-zinc-500,
+.theme-light.text-zinc-600,
 .theme-light .text-zinc-500,
 .theme-light .text-zinc-600 {
   color: #64748b;

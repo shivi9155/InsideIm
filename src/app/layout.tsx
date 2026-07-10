@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI Investment Analyst",
+  title: "VestIQ",
   description: "Streaming multi-agent investment research demo.",
 };
 

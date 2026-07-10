@@ -232,6 +232,15 @@ export default function Home() {
     });
   }, []);
 
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.remove("theme-light", "theme-dark");
+      document.body.classList.remove("theme-light", "theme-dark");
+      document.documentElement.classList.add(`theme-${theme}`);
+      document.body.classList.add(`theme-${theme}`);
+    }
+  }, [theme]);
+
   // Fetch current user session
   const fetchSession = useCallback(async () => {
     setAuthLoading(true);
@@ -338,7 +347,7 @@ export default function Home() {
   };
 
   return (
-    <main className={`theme-${theme} min-h-screen bg-black text-white selection:bg-cyan-500/30 font-sans transition-colors duration-300`}>
+    <main style={{ backgroundColor: "var(--background)", color: "var(--foreground)" }} className="min-h-screen selection:bg-cyan-500/30 font-sans transition-colors duration-300">
       {/* Background */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(6,182,212,0.12),transparent_30%),radial-gradient(circle_at_80%_0%,rgba(16,185,129,0.10),transparent_28%),linear-gradient(180deg,#020617_0%,#050505_45%,#000_100%)]" />
@@ -352,7 +361,7 @@ export default function Home() {
             <div className="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 shadow-lg">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
-            <span className="font-black text-white tracking-tight hidden sm:block">InvestAI</span>
+            <span className="font-black text-white tracking-tight hidden sm:block">VestIQ</span>
           </div>
 
           {/* Right side */}
@@ -417,7 +426,7 @@ export default function Home() {
           </div>
 
           <h1 className="text-5xl md:text-7xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-white via-zinc-200 to-zinc-500">
-            AI Investment Analyst
+            VestIQ
           </h1>
 
           <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto font-light leading-relaxed">
